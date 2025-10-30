@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import { ThemeProvider } from '@/lib/theme';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   title: 'Invoice Maker',
@@ -20,6 +21,7 @@ export default function RootLayout({
           <Navbar />
           <main className="py-8 px-4 sm:px-6 lg:px-8">{children}</main>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
