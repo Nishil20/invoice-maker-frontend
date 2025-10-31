@@ -109,7 +109,7 @@ export default function InvoiceList({ invoices, onUpdate }: InvoiceListProps) {
       <div className="mb-4">
         <button
           onClick={() => setShowFilters(!showFilters)}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 dark:bg-blue-500 text-white rounded-md hover:bg-blue-700 dark:hover:bg-blue-600 transition-colors"
+          className="retro-button flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-300 via-orange-300 to-pink-300 dark:from-yellow-600 dark:via-orange-600 dark:to-pink-600 text-purple-800 dark:text-purple-100 rounded-xl font-bold"
         >
           <svg
             className={`w-5 h-5 transition-transform ${showFilters ? 'rotate-180' : ''}`}
@@ -124,71 +124,73 @@ export default function InvoiceList({ invoices, onUpdate }: InvoiceListProps) {
               d="M19 9l-7 7-7-7"
             />
           </svg>
-          {showFilters ? 'Hide Filters' : 'Show Filters'}
+          {showFilters ? '🙈 Hide Filters' : '🔍 Show Filters'}
         </button>
       </div>
 
       {/* Filters */}
       {showFilters && (
-        <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm mb-6 transition-all">
-          <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-gray-100">Filters</h3>
+        <div className="retro-window-light p-6 rounded-2xl mb-6 transition-all relative">
+          <h3 className="text-xl font-bold mb-4 bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">
+            Filters & Search
+          </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Search (Customer/Invoice #)
+            <label className="block text-sm font-bold text-purple-700 dark:text-purple-300 mb-2">
+              🔎 Search (Customer/Invoice #)
             </label>
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search..."
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="retro-input w-full px-4 py-2 rounded-lg font-semibold"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Date From
+            <label className="block text-sm font-bold text-purple-700 dark:text-purple-300 mb-2">
+              📅 Date From
             </label>
             <input
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="retro-input w-full px-4 py-2 rounded-lg font-semibold"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Date To
+            <label className="block text-sm font-bold text-purple-700 dark:text-purple-300 mb-2">
+              📅 Date To
             </label>
             <input
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="retro-input w-full px-4 py-2 rounded-lg font-semibold"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Min Amount
+            <label className="block text-sm font-bold text-purple-700 dark:text-purple-300 mb-2">
+              💰 Min Amount
             </label>
             <input
               type="number"
               value={minAmount}
               onChange={(e) => setMinAmount(e.target.value)}
               placeholder="0"
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="retro-input w-full px-4 py-2 rounded-lg font-semibold"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Max Amount
+            <label className="block text-sm font-bold text-purple-700 dark:text-purple-300 mb-2">
+              💰 Max Amount
             </label>
             <input
               type="number"
               value={maxAmount}
               onChange={(e) => setMaxAmount(e.target.value)}
               placeholder="No limit"
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="retro-input w-full px-4 py-2 rounded-lg font-semibold"
             />
           </div>
           <div className="flex items-end">
@@ -200,9 +202,9 @@ export default function InvoiceList({ invoices, onUpdate }: InvoiceListProps) {
                 setMinAmount('');
                 setMaxAmount('');
               }}
-              className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+              className="retro-button w-full px-4 py-2 bg-gradient-to-r from-gray-300 to-gray-400 dark:from-gray-600 dark:to-gray-700 text-gray-800 dark:text-gray-100 rounded-lg font-bold"
             >
-              Clear Filters
+              🧹 Clear
             </button>
           </div>
         </div>
@@ -211,88 +213,95 @@ export default function InvoiceList({ invoices, onUpdate }: InvoiceListProps) {
 
       {/* Actions */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
-        <p className="text-gray-600 dark:text-gray-400">
-          Showing {filteredAndSortedInvoices.length} of {invoices.length} invoices
+        <p className="text-purple-700 dark:text-purple-300 font-bold text-lg">
+          📋 Showing {filteredAndSortedInvoices.length} of {invoices.length} invoices
         </p>
         {invoices.length > 0 && (
           <button
             onClick={handleClearAll}
-            className="px-4 py-2 bg-red-600 dark:bg-red-500 text-white rounded-md hover:bg-red-700 dark:hover:bg-red-600 transition-colors"
+            className="retro-button px-6 py-2 bg-gradient-to-r from-red-400 to-pink-400 dark:from-red-600 dark:to-pink-600 text-white rounded-lg font-bold"
           >
-            Clear All Invoices
+            🗑️ Clear All
           </button>
         )}
       </div>
 
       {/* Invoice List */}
       {filteredAndSortedInvoices.length === 0 ? (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-8 text-center">
-          <p className="text-gray-500 dark:text-gray-400 text-lg">
+        <div className="retro-window-light rounded-2xl p-12 text-center relative">
+          <div className="absolute top-4 left-4 text-4xl">😴</div>
+          <div className="absolute top-4 right-4 text-4xl">💭</div>
+          <p className="text-purple-700 dark:text-purple-300 text-xl font-bold">
             {invoices.length === 0
-              ? 'No invoices yet. Create your first invoice!'
-              : 'No invoices match your filters.'}
+              ? '✨ No invoices yet. Create your first invoice! ✨'
+              : '🔍 No invoices match your filters. Try adjusting them!'}
           </p>
         </div>
       ) : (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden">
+        <div className="retro-window-light rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
+              <thead className="bg-gradient-to-r from-pink-200 via-purple-200 to-blue-200 dark:from-pink-900/50 dark:via-purple-900/50 dark:to-blue-900/50 border-b-4 border-purple-400">
                 <tr>
                   <th
-                    className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600"
+                    className="px-4 sm:px-6 py-4 text-left text-sm font-bold text-purple-800 dark:text-purple-200 uppercase tracking-wider cursor-pointer hover:bg-purple-200 dark:hover:bg-purple-800/50 transition-colors"
                     onClick={() => toggleSort('date')}
                   >
-                    Date {sortField === 'date' && (sortDirection === 'asc' ? '↑' : '↓')}
+                    📅 Date {sortField === 'date' && (sortDirection === 'asc' ? '↑' : '↓')}
                   </th>
-                  <th className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">
-                    Invoice #
+                  <th className="px-4 sm:px-6 py-4 text-left text-sm font-bold text-purple-800 dark:text-purple-200 uppercase tracking-wider">
+                    🔢 Invoice #
                   </th>
                   <th
-                    className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600"
+                    className="px-4 sm:px-6 py-4 text-left text-sm font-bold text-purple-800 dark:text-purple-200 uppercase tracking-wider cursor-pointer hover:bg-purple-200 dark:hover:bg-purple-800/50 transition-colors"
                     onClick={() => toggleSort('customer')}
                   >
-                    Customer{' '}
+                    👤 Customer{' '}
                     {sortField === 'customer' && (sortDirection === 'asc' ? '↑' : '↓')}
                   </th>
                   <th
-                    className="px-4 sm:px-6 py-3 text-right text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600"
+                    className="px-4 sm:px-6 py-4 text-right text-sm font-bold text-purple-800 dark:text-purple-200 uppercase tracking-wider cursor-pointer hover:bg-purple-200 dark:hover:bg-purple-800/50 transition-colors"
                     onClick={() => toggleSort('total')}
                   >
-                    Total {sortField === 'total' && (sortDirection === 'asc' ? '↑' : '↓')}
+                    💵 Total {sortField === 'total' && (sortDirection === 'asc' ? '↑' : '↓')}
                   </th>
-                  <th className="px-4 sm:px-6 py-3 text-right text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider">
-                    Actions
+                  <th className="px-4 sm:px-6 py-4 text-right text-sm font-bold text-purple-800 dark:text-purple-200 uppercase tracking-wider">
+                    ⚡ Actions
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-                {filteredAndSortedInvoices.map((invoice) => (
-                  <tr key={invoice.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
-                    <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100">
+              <tbody className="divide-y-2 divide-purple-200 dark:divide-purple-700">
+                {filteredAndSortedInvoices.map((invoice, index) => (
+                  <tr 
+                    key={invoice.id} 
+                    className={`hover:bg-gradient-to-r hover:from-pink-100 hover:via-purple-100 hover:to-blue-100 dark:hover:from-pink-900/30 dark:hover:via-purple-900/30 dark:hover:to-blue-900/30 transition-colors ${
+                      index % 2 === 0 ? 'bg-white/50 dark:bg-purple-900/10' : 'bg-purple-50/50 dark:bg-purple-900/20'
+                    }`}
+                  >
+                    <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-purple-900 dark:text-purple-100 font-semibold">
                       {dayjs(invoice.date).format('MMM DD, YYYY')}
                     </td>
-                    <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-600 dark:text-blue-400">
+                    <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm font-bold text-blue-600 dark:text-blue-400">
                       {invoice.invoice_number}
                     </td>
-                    <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100">
+                    <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-purple-900 dark:text-purple-100 font-semibold">
                       {invoice.customer_name}
                     </td>
-                    <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 text-right font-semibold">
+                    <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-purple-900 dark:text-purple-100 text-right font-bold">
                       ₹{invoice.total.toFixed(2)}
                     </td>
-                    <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-right text-sm font-bold">
                       <Link
                         href={`/invoices/${invoice.id}`}
-                        className="text-blue-600 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-300 mr-4"
+                        className="inline-block px-3 py-1 bg-gradient-to-r from-blue-300 to-cyan-300 dark:from-blue-600 dark:to-cyan-600 text-purple-800 dark:text-purple-100 rounded-md hover:shadow-lg transition-all mr-2 border-2 border-purple-400"
                       >
-                        View
+                        👁️ View
                       </Link>
                       <button
                         onClick={() => handleDelete(invoice.id)}
-                        className="text-red-600 dark:text-red-400 hover:text-red-900 dark:hover:text-red-300"
+                        className="inline-block px-3 py-1 bg-gradient-to-r from-red-300 to-pink-300 dark:from-red-600 dark:to-pink-600 text-purple-800 dark:text-purple-100 rounded-md hover:shadow-lg transition-all border-2 border-purple-400"
                       >
-                        Delete
+                        🗑️ Delete
                       </button>
                     </td>
                   </tr>

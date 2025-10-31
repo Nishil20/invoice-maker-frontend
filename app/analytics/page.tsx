@@ -76,8 +76,10 @@ export default function AnalyticsPage() {
   if (isLoading || !analyticsData) {
     return (
       <div className="max-w-7xl mx-auto">
-        <div className="text-center py-12">
-          <p className="text-gray-500">Loading analytics...</p>
+        <div className="retro-window-light rounded-2xl p-12 text-center relative">
+          <div className="absolute top-4 left-4 text-4xl floating">📊</div>
+          <div className="absolute top-4 right-4 text-4xl sparkle">✨</div>
+          <p className="text-purple-700 dark:text-purple-300 text-xl font-bold">Loading analytics...</p>
         </div>
       </div>
     );
@@ -85,7 +87,14 @@ export default function AnalyticsPage() {
 
   return (
     <div className="max-w-7xl mx-auto">
-      <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">Analytics Dashboard</h1>
+      <div className="retro-window-light rounded-2xl p-8 mb-8 relative overflow-hidden">
+        <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 bg-clip-text text-transparent">
+          Analytics Dashboard
+        </h1>
+        <p className="text-lg text-purple-700 dark:text-purple-300 font-semibold">
+          Track your business performance
+        </p>
+      </div>
 
       <AnalyticsCards data={analyticsData} />
 

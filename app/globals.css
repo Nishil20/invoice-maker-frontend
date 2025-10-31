@@ -2,26 +2,175 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Mono:wght@400;700&display=swap');
+
 :root {
+  --retro-pink: #ffb3d9;
+  --retro-purple: #c5b3ff;
+  --retro-blue: #b3d9ff;
+  --retro-yellow: #fff9b3;
+  --retro-peach: #ffd4b3;
+  --retro-lavender: #e6b3ff;
+  --retro-mint: #b3ffe6;
+  --retro-coral: #ffb3c1;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #4a4a4a;
+  --window-border: #9966cc;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --retro-pink: #ff8cc7;
+  --retro-purple: #b399ff;
+  --retro-blue: #99c7ff;
+  --retro-yellow: #ffee99;
+  --retro-peach: #ffbb99;
+  --retro-lavender: #d699ff;
+  --retro-mint: #99ffd6;
+  --retro-coral: #ff99b0;
+  --background: #2d1f3d;
+  --foreground: #f0e6ff;
+  --window-border: #ff66ff;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Space Mono', monospace;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  
+  .retro-window {
+    background: linear-gradient(135deg, var(--retro-pink) 0%, var(--retro-purple) 50%, var(--retro-blue) 100%);
+    border: 3px solid var(--window-border);
+    box-shadow: 
+      5px 5px 0 rgba(0, 0, 0, 0.1),
+      10px 10px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+  }
+  
+  .retro-window-alt {
+    background: linear-gradient(135deg, var(--retro-yellow) 0%, var(--retro-peach) 50%, var(--retro-coral) 100%);
+    border: 3px solid var(--window-border);
+    box-shadow: 
+      5px 5px 0 rgba(0, 0, 0, 0.1),
+      10px 10px 20px rgba(0, 0, 0, 0.15);
+  }
+  
+  .retro-window-light {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+    border: 3px solid var(--window-border);
+    box-shadow: 
+      4px 4px 0 rgba(153, 102, 204, 0.3),
+      8px 8px 20px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+  }
+  
+  .retro-button {
+    border: 3px solid var(--window-border);
+    box-shadow: 
+      3px 3px 0 rgba(0, 0, 0, 0.2),
+      0 0 15px rgba(255, 179, 217, 0.5);
+    transition: all 0.2s;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .retro-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 
+      5px 5px 0 rgba(0, 0, 0, 0.2),
+      0 0 20px rgba(255, 179, 217, 0.7);
+  }
+  
+  .retro-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 
+      1px 1px 0 rgba(0, 0, 0, 0.2);
+  }
+  
+  .retro-input {
+    border: 3px solid var(--window-border);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+  }
+  
+  .retro-input:focus {
+    outline: none;
+    box-shadow: 
+      inset 2px 2px 5px rgba(0, 0, 0, 0.1),
+      0 0 15px rgba(197, 179, 255, 0.6);
+    border-color: var(--retro-purple);
+  }
+  
+  .retro-bg {
+    background: #ffffff;
+  }
+  
+  .dark .retro-bg {
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(255, 140, 199, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(179, 153, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 20%, rgba(153, 199, 255, 0.08) 0%, transparent 50%),
+      linear-gradient(135deg, #2d1f3d 0%, #3d2d4d 50%, #2d3d4d 100%);
+  }
+  
+  .pixelated {
+    font-family: 'Press Start 2P', cursive;
+  }
+  
+  .retro-mono {
+    font-family: 'VT323', monospace;
+  }
+  
+  .floating {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .floating-slow {
+    animation: float 5s ease-in-out infinite;
+  }
+  
+  .sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  @keyframes sparkle {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(1.2) rotate(180deg);
+    }
+  }
+  
+  .retro-window::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.5);
+    border-bottom: 2px solid rgba(153, 102, 204, 0.3);
+    border-radius: 2px 2px 0 0;
   }
 }
 
